@@ -1,0 +1,5 @@
+# gitignore
+
+# vim undos and swap
+undo/
+swap/
