@@ -3,3 +3,6 @@
 # vim undos and swap
 undo/
 swap/
+
+# netrw directory-history file (rewritten whenever you browse)
+.netrwhist
