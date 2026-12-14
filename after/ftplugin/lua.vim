@@ -1,2 +1,2 @@
-" Lua: 2-space indentation, matching the Neovim stylua config.
+" lua: 2-space indentation.
 call void#SetIndent(2)

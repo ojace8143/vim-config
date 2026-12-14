@@ -1,7 +1,7 @@
 " autoload/void.vim — shared helpers, loaded on demand by name.
 "
-" Mirrors ~/.config/nvim/lua/config/lang.lua: keeps the per-language indent
-" rule in one place so each after/ftplugin/*.vim is a one-liner.
+" keeps the per-language indent rule in one place so each
+" after/ftplugin/*.vim is a one-liner.
 
 let s:save_cpo = &cpo
 set cpo&vim

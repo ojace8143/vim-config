@@ -1,15 +1,11 @@
 " keymaps
-"
-" <Space> is the leader, matching the Neovim setup.
+
+" leader is space.
 let mapleader = " "
 
-" ── Project build / run / test ─────────────────────────────────────────
-" Mirrors the Neovim <leader>rb / <leader>rr / <leader>rt helpers in
-" ~/.config/nvim/lua/config/keymaps.lua: locate the project root by walking
-" upward from the current directory, then run the command in a terminal
-" window rooted there.
+" project build, run, and test.
 
-" Walk upward from the current directory looking for a project marker.
+" find the project root by walking up from the current directory.
 function s:projectRoot() abort
 	let l:markers = ["build.zig", "Makefile", "CMakeLists.txt", "compile_commands.json"]
 	let l:dir = substitute(getcwd(), '/\+$', '', '')
@@ -31,13 +27,14 @@ function s:projectRoot() abort
 	return getcwd()
 endfunction
 
-" Run {cmd} in a terminal window whose working directory is {dir}.
+" run cmd in a terminal split with dir as its working directory.
 function s:term(dir, cmd) abort
 	execute "botright split"
 	execute "lcd " . fnameescape(a:dir)
 	execute "terminal " . a:cmd
 endfunction
 
+" build with zig build or make, whichever the project has.
 function s:build() abort
 	let l:root = s:projectRoot()
 	if filereadable(l:root . "/build.zig")
@@ -51,6 +48,7 @@ function s:build() abort
 	endif
 endfunction
 
+" run the zig build run target.
 function s:run() abort
 	let l:root = s:projectRoot()
 	if filereadable(l:root . "/build.zig")
@@ -62,6 +60,7 @@ function s:run() abort
 	endif
 endfunction
 
+" run the zig build test target.
 function s:test() abort
 	let l:root = s:projectRoot()
 	if filereadable(l:root . "/build.zig")
@@ -77,10 +76,11 @@ nnoremap <silent> <leader>rb <Cmd>call <SID>build()<CR>
 nnoremap <silent> <leader>rr <Cmd>call <SID>run()<CR>
 nnoremap <silent> <leader>rt <Cmd>call <SID>test()<CR>
 
-" ── Small quality-of-life mappings ─────────────────────────────────────
+" small mappings.
 
-" Clear search highlighting.
+" clear search highlighting.
 nnoremap <silent> <leader>n <Cmd>nohlsearch<CR>
 
-" Terminal in a horizontal split.
-nnoremap <silent> <leader>t <Cmd>split<CR><Cmd>terminal<CR>
+" open a terminal in a new bottom split. the empty split buffer is wiped
+" when the terminal replaces it, so no extra buffer is left behind.
+nnoremap <silent> <leader>t <Cmd>botright new \| setlocal bufhidden=wipe \| terminal ++curwin<CR>
