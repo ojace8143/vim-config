@@ -43,12 +43,12 @@ git -C ~/.vim submodule update --init --recursive
 ```
 
 ## plugins
-* (vim-fugitive)[https://github.com/tpope/vim-fugitive]
-* (vim-surround)[https://github.com/tpope/vim-surround]
-* (vim-commentary)[https://github.com/tpope/vim-commentary]
-* (zig.vim)[https://github.com/ziglang/zig.vim]
-* (vim-shellcheck)[https://github.com/itspriddle/vim-shellcheck]
-* (fzf.vim)[https://github.com/junegunn/fzf.vim] (from system package)
+* [vim-fugitive](https://github.com/tpope/vim-fugitive)
+* [vim-surround](https://github.com/tpope/vim-surround)
+* [vim-commentary](https://github.com/tpope/vim-commentary)
+* [zig.vim](https://github.com/ziglang/zig.vim)
+* [vim-shellcheck](https://github.com/itspriddle/vim-shellcheck)
+* [fzf.vim](https://github.com/junegunn/fzf.vim) (from system package)
 
 ## keymaps
 | keys | action |
