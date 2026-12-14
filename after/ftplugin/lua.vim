@@ -1,2 +1,2 @@
-" lua: 2-space indentation.
+" lua: 2 spaces.
 call void#SetIndent(2)

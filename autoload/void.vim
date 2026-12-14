@@ -1,14 +1,9 @@
-" autoload/void.vim — shared helpers, loaded on demand by name.
-"
-" keeps the per-language indent rule in one place so each
-" after/ftplugin/*.vim is a one-liner.
+" void.vim: shared helpers, loaded on demand.
 
 let s:save_cpo = &cpo
 set cpo&vim
 
-" Set the current buffer to hard spaces at {width} columns.
-"
-" {width}  tabstop, softtabstop and shiftwidth, all in columns.
+" set the buffer to spaces, {width} columns per level.
 function void#SetIndent(width) abort
 	setlocal expandtab
 	let &l:tabstop = a:width

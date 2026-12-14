@@ -3,9 +3,9 @@
 " leader is space.
 let mapleader = " "
 
-" project build, run, and test.
+" build, run, and test the project.
 
-" find the project root by walking up from the current directory.
+" walk up from cwd to the project root.
 function s:projectRoot() abort
 	let l:markers = ["build.zig", "Makefile", "CMakeLists.txt", "compile_commands.json"]
 	let l:dir = substitute(getcwd(), '/\+$', '', '')
@@ -27,14 +27,14 @@ function s:projectRoot() abort
 	return getcwd()
 endfunction
 
-" run cmd in a terminal split with dir as its working directory.
+" run cmd in a terminal split, cwd set to dir.
 function s:term(dir, cmd) abort
 	execute "botright split"
 	execute "lcd " . fnameescape(a:dir)
 	execute "terminal " . a:cmd
 endfunction
 
-" build with zig build or make, whichever the project has.
+" zig build or make, whichever exists.
 function s:build() abort
 	let l:root = s:projectRoot()
 	if filereadable(l:root . "/build.zig")
@@ -48,7 +48,7 @@ function s:build() abort
 	endif
 endfunction
 
-" run the zig build run target.
+" zig build run.
 function s:run() abort
 	let l:root = s:projectRoot()
 	if filereadable(l:root . "/build.zig")
@@ -60,7 +60,7 @@ function s:run() abort
 	endif
 endfunction
 
-" run the zig build test target.
+" zig build test.
 function s:test() abort
 	let l:root = s:projectRoot()
 	if filereadable(l:root . "/build.zig")
@@ -76,11 +76,10 @@ nnoremap <silent> <leader>rb <Cmd>call <SID>build()<CR>
 nnoremap <silent> <leader>rr <Cmd>call <SID>run()<CR>
 nnoremap <silent> <leader>rt <Cmd>call <SID>test()<CR>
 
-" small mappings.
+" misc.
 
-" clear search highlighting.
+" clear search highlight.
 nnoremap <silent> <leader>n <Cmd>nohlsearch<CR>
 
-" open a terminal in a new bottom split. the empty split buffer is wiped
-" when the terminal replaces it, so no extra buffer is left behind.
+" terminal in a bottom split, no extra buffer.
 nnoremap <silent> <leader>t <Cmd>botright new \| setlocal bufhidden=wipe \| terminal ++curwin<CR>

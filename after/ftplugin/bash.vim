@@ -1,2 +1,2 @@
-" Bash: 8-space indentation.
+" bash: 8 spaces.
 call void#SetIndent(8)

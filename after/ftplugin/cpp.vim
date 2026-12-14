@@ -1,2 +1,2 @@
-" C++: 8-space indentation.
+" c++: 8 spaces.
 call void#SetIndent(8)

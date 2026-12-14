@@ -1,5 +1,2 @@
-" zig: 8-space indentation.
-"
-" vim's bundled zig ftplugin forces shiftwidth/softtabstop=4. this after/
-" ftplugin loads later and wins, restoring the 8-space rule.
+" zig: 8 spaces. overrides the bundled ftplugin.
 call void#SetIndent(8)

@@ -1,2 +1,2 @@
-" Assembly: 8-space indentation.
+" assembly: 8 spaces.
 call void#SetIndent(8)
