@@ -29,9 +29,10 @@ endfunction
 
 " run cmd in a terminal split, cwd set to dir.
 function s:term(dir, cmd) abort
-	execute "botright split"
+	execute "botright new"
+	setlocal bufhidden=wipe
 	execute "lcd " . fnameescape(a:dir)
-	execute "terminal " . a:cmd
+	execute "terminal ++curwin " . a:cmd
 endfunction
 
 " zig build or make, whichever exists.

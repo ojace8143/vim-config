@@ -2,12 +2,17 @@
 
 my vim configuration, tuned for sh, c and other languages
 
-## to use:
+## use
 clone, and install submodules
 ```
 git clone https://github.com/ojace8143/vim-config
 git -C ~/.vim submodule update --init --recursive
 ```
+to update:
+```
+git -C ~/.vim pull --recurse-submodules
+```
+
 
 ## layout
 ```
@@ -31,7 +36,7 @@ git -C ~/.vim submodule update --init --recursive
 ├── autoload
 │   └── void.vim
 ├── colors
-│   └── rice.vim
+│   └── rice.vim (my vim colorscheme, you can change to whatever you want)
 ├── pack
 │   └── plugins (contains git submodules for all plugins)
 ├── plugin
@@ -51,11 +56,12 @@ git -C ~/.vim submodule update --init --recursive
 * [fzf.vim](https://github.com/junegunn/fzf.vim) (from system package)
 
 ## keymaps
+'<leader>' is space.
 | keys | action |
 |---|---|
-| `<leader>rb` | build the project |
-| `<leader>rr` | run the project |
-| `<leader>rt` | test the project |
+| `<leader>rb` | build the project (make and zig projects)|
+| `<leader>rr` | run the project (zig only) |
+| `<leader>rt` | test the project (zig only)|
 | `<leader>n` | clear search highlight |
 | `<leader>t` | open a terminal in a bottom split |
 | `gc` | toggle comments (vim-commentary) |
