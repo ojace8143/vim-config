@@ -1,6 +1,14 @@
 " options. indentation is per language, see after/ftplugin/.
 
 " files, undo, swap (all under ~/.vim, ignored by git).
+" empty dirs cannot be tracked by git, so create them on first run.
+for s:dir in ["undo", "swap", "backup"]
+	let s:path = expand("~/.vim") . "/" . s:dir
+	if !isdirectory(s:path)
+		silent! call mkdir(s:path, "p")
+	endif
+endfor
+
 set undofile
 set undodir=~/.vim/undo//
 set backupdir=~/.vim/backup//
