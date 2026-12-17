@@ -5,7 +5,7 @@ my vim configuration, tuned for sh, c and other languages
 ## use
 clone, and install submodules
 ```
-git clone https://github.com/ojace8143/vim-config
+git clone https://github.com/ojace8143/vim-config ~/.vim
 git -C ~/.vim submodule update --init --recursive
 ```
 to update:

@@ -1,8 +1,9 @@
 # gitignore
 
-# vim undos and swap
+# vim undo, swap and backup directories
 undo/
 swap/
+backup/
 
 # netrw directory-history file (rewritten whenever you browse)
 .netrwhist
