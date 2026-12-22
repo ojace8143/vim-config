@@ -9,14 +9,19 @@ endif
 highlight clear
 let g:colors_name = "void-dark"
 
-" s:hl(group, fg, bg, flags [, sp]): set one group. empty fg/bg is skipped.
+" s:hl(group, fg, bg, flags [, sp]): set one group. empty fg/bg clears the
+" attribute, so Vim's built-in defaults (ErrorMsg's red bg, etc.) cannot leak.
 function s:hl(group, fg, bg, flags, ...)
   let l:attrs = #{name: a:group, force: v:true}
   if a:fg !=# ""
     let l:attrs.guifg = a:fg
+  else
+    let l:attrs.guifg = "NONE"
   endif
   if a:bg !=# ""
     let l:attrs.guibg = a:bg
+  else
+    let l:attrs.guibg = "NONE"
   endif
   let l:gui = {}
   for l:flag in a:flags
