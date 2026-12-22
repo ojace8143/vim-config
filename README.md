@@ -48,7 +48,7 @@ git -C ~/.vim pull --recurse-submodules
 ```
 
 ## colorschemes
-two static colorschemes generated from the void-rice repo:
+two static colorschemes generated from the [void-rice](https://github.com/ojace8143/void-rice) repo:
 * `woodland` - warm espresso, walnut, moss, sage and bronze (default)
 * `void-dark` - cool gray workstation with a Void-green accent
 
@@ -71,7 +71,7 @@ colorscheme on its own.
 * [fzf.vim](https://github.com/junegunn/fzf.vim) (from system package)
 
 ## keymaps
-'<leader>' is space.
+leader is space.
 | keys | action |
 |---|---|
 | `<leader>rb` | build the project (make and zig projects)|
@@ -79,9 +79,12 @@ colorscheme on its own.
 | `<leader>rt` | test the project (zig only)|
 | `<leader>n` | clear search highlight |
 | `<leader>t` | open a terminal in a bottom split |
+| `<leader>T` | open a terminal in a vertical split |
+| `<leader>f` | fuzzy find files (fzf.vim) |
 | `gc` | toggle comments (vim-commentary) |
 | `gb` | open a shellcheck error on github (in quickfix or location list) |
 | `]c` / `[c` | next / previous git hunk (vim-gitgutter) |
+| `<Esc><Esc>` | leave terminal mode (in terminal) |
 | `<leader>hp` | preview git hunk (vim-gitgutter) |
 | `<leader>hs` | stage git hunk (vim-gitgutter) |
 | `<leader>hu` | undo git hunk (vim-gitgutter) |
@@ -90,3 +93,6 @@ colorscheme on its own.
 * shellcheck
 * fzf
 * clang-format (optional)
+
+## notes
+fzf glazer for life

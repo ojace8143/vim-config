@@ -84,3 +84,12 @@ nnoremap <silent> <leader>n <Cmd>nohlsearch<CR>
 
 " terminal in a bottom split, no extra buffer.
 nnoremap <silent> <leader>t <Cmd>botright new \| setlocal bufhidden=wipe \| terminal ++curwin<CR>
+
+" terminal in a right-side vertical split, no extra buffer.
+nnoremap <silent> <leader>T <Cmd>botright vnew \| setlocal bufhidden=wipe \| terminal ++curwin<CR>
+
+" leave terminal mode with a double escape.
+tnoremap <Esc><Esc> <C-\><C-n>
+
+" fuzzy find files (fzf.vim from the system package).
+nnoremap <silent> <leader>f <Cmd>FZF<CR>

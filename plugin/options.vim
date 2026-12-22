@@ -54,9 +54,16 @@ set wildmode=longest:full,full
 set shortmess+=I
 set belloff=all
 set updatetime=300
-set timeoutlen=500
-" esc does not wait for timeoutlen.
+" mapping delay. also how long the terminal <Esc><Esc> mapping waits for
+" the second key, so keep Vim's default 1s.
+set timeoutlen=1000
+" key code delay: keeps Esc responsive in normal mode.
 set ttimeoutlen=10
+" foot (and other kitty-protocol terminals) encode Esc as CSI-u, which Vim
+" does not match against terminal-mode <Esc> mappings. Use legacy encoding;
+" re-setting 'term' is what makes the change take effect.
+set keyprotocol=
+let &term = &term
 set pumheight=10
 
 " hide the eob filler and draw splits with a box character.
