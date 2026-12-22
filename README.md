@@ -63,6 +63,7 @@ colorscheme on its own.
 
 ## plugins
 * [vim-fugitive](https://github.com/tpope/vim-fugitive)
+* [vim-gitgutter](https://github.com/airblade/vim-gitgutter)
 * [vim-surround](https://github.com/tpope/vim-surround)
 * [vim-commentary](https://github.com/tpope/vim-commentary)
 * [zig.vim](https://github.com/ziglang/zig.vim)
@@ -80,6 +81,10 @@ colorscheme on its own.
 | `<leader>t` | open a terminal in a bottom split |
 | `gc` | toggle comments (vim-commentary) |
 | `gb` | open a shellcheck error on github (in quickfix or location list) |
+| `]c` / `[c` | next / previous git hunk (vim-gitgutter) |
+| `<leader>hp` | preview git hunk (vim-gitgutter) |
+| `<leader>hs` | stage git hunk (vim-gitgutter) |
+| `<leader>hu` | undo git hunk (vim-gitgutter) |
 
 ## deps
 * shellcheck

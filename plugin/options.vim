@@ -43,7 +43,8 @@ set hidden
 set mouse=
 set scrolloff=5
 set sidescrolloff=5
-set signcolumn=no
+" auto: reserve the sign column only when signs exist (vim-gitgutter).
+set signcolumn=auto
 set laststatus=2
 set splitright
 set splitbelow

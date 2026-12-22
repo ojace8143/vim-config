@@ -13,3 +13,6 @@
 [submodule "pack/plugins/start/vim-shellcheck"]
 	path = pack/plugins/start/vim-shellcheck
 	url = https://github.com/itspriddle/vim-shellcheck.git
+[submodule "pack/plugins/start/vim-gitgutter"]
+	path = pack/plugins/start/vim-gitgutter
+	url = https://github.com/airblade/vim-gitgutter.git
